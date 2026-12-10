@@ -4,8 +4,8 @@ Utility commands and skills for general development — mostly the work that
 surrounds writing code: opening PRs, keeping them healthy, reviewing plans, and
 tidying git history.
 
-Nothing here is Dimagi-specific except `create-mobile-pr` and
-`add-mobile-string`, which target the CommCare Android repo.
+Nothing here is Dimagi-specific except `create-mobile-pr`, `pr-risk`,
+`add-mobile-string` and `record-mobile-demo`, which target the CommCare Android repo.
 
 Most skills shell out to `gh`, so have the GitHub CLI installed and
 authenticated.
@@ -31,6 +31,14 @@ authenticated.
 - `create-mobile-pr` — The Dimagi mobile variant: draft PR, JIRA-prefixed
   title, release and QA notes appended to `RELEASES.md` rather than the PR
   body. Triggers on repos with JIRA branch prefixes and a `RELEASES.md`.
+  Sets the PR's risk label through `pr-risk`. Runs a pre-PR review with the
+  `code-review` plugin and comments any Critical/Major findings the author
+  left unresolved.
+
+- `pr-risk` — Grades a mobile PR as Low, Medium or High risk, asks the author
+  to confirm or override, then sets exactly one `Low Risk` / `Medium Risk` /
+  `High Risk` label and a reason line in the Safety story. Run it on an
+  existing PR to grade it later or regrade it after changes.
 
 - `iterate-pr` — One pass over the current branch's PR: gather review feedback,
   fix CI failures, verify locally, commit, push, and reply to every thread.
@@ -80,3 +88,9 @@ authenticated.
 
 - `add-mobile-string` — Add a string resource and its translations to every
   locale `strings.xml`, discovering the locale set at runtime.
+
+- `record-mobile-demo` — Record a captioned demo video (or GIF) of a mobile change for a
+  PR. Cuts it from a QA Maestro flow, or rehearses an adb flow on a device or emulator and
+  replays it while scrcpy records. Needs `adb`, `ffmpeg` and preferably `scrcpy`; the Maestro
+  path also needs Maestro 1.39.13 and a staging account env file (see the skill's Setup).
+  `--narrate` adds an optional spoken voice-over of the captions.

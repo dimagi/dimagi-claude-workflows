@@ -24,6 +24,12 @@ be connected.
   context. Prints the plan, applies it, then reports only what deviated.
   Example: `cd ~/dimagi/commcare-hq && /jira-cve-sync --dry-run`
 
+- `vulnerability-management` — Carry a CommCare security vulnerability from
+  report to published advisory: COMMVULN tickets, draft GHSAs, readiness
+  checks on private PRs, public PRs, publishing, and mirror cleanup. Policy
+  stays on the team's Confluence pages, which the skill reads at each phase.
+  Example: `/vulnerability-management check COMMVULN tickets in Pre-disclosure are ready to release`
+
 - `dependency-upgrade` — Upgrade a Python or JS dependency safely: find the
   latest safe version, review the changelog, assess impact from how the library
   is actually used in the repo, perform the upgrade, and open a PR with the
