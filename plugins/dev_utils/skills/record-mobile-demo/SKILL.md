@@ -103,7 +103,10 @@ when it isn't on PATH.
 **Before publishing:** check the contact sheet for personal details (photo, email, phone),
 since commcare-android PRs are public.
 
-### The QA-repo PR
+### The QA-repo PR (optional)
+
+This step is optional. Do it only when the user asks for a QA-repo PR, or says yes when you
+offer it once after handing over the video. A demo alone needs no QA PR.
 
 The flow goes up as a draft PR in the QA repo, as its `maestro_mobile/README.md` says
 ("Developer-written flows"). Run the review checklist before opening it. The checklist is the
