@@ -103,6 +103,40 @@ when it isn't on PATH.
 **Before publishing:** check the contact sheet for personal details (photo, email, phone),
 since commcare-android PRs are public.
 
+### The QA-repo PR (optional)
+
+This step is optional. Do it only when the user asks for a QA-repo PR, or says yes when you
+offer it once after handing over the video. A demo alone needs no QA PR.
+
+The flow goes up as a draft PR in the QA repo, as its `maestro_mobile/README.md` says
+("Developer-written flows"). Run the review checklist before opening it. The checklist is the
+one in the "Maestro for QA Automation and Demo Videos" doc, repeated in the repo's
+`maestro_flow` PR template.
+
+1. **Branch and runner.** Work on a branch named for the ticket. Add the flow's file name to
+   `TEST_FLOWS` in `maestro_mobile/scripts/run_on_browserstack.py`.
+2. **The automatic checks.** In the QA repo's `playwright_web` folder, run
+   `python -m pytest tests/unit/test_maestro_flow_rules.py -q -o addopts=`. Without
+   `-o addopts=`, its `pytest.ini` adds `--headed`, which needs pytest-playwright. It checks that subflows have no labels, that labels are short, that the flow
+   has no phone numbers, and that a runner covers every flow. Fix every failure.
+3. **The rest, by reading the flow:**
+   - Shared subflows (`shared_*.yaml`) are reused for setup and sign-in, not copied.
+   - No hardcoded data. Account details, app codes and opportunity names come from
+     `test_data/mobile_workers.yaml`, the `env:` block or secrets.
+   - Selectors are stable: ids or fixed texts, never `point:` coordinates.
+   - Assertions check the change's result, and no label stands in for one.
+   - Labels are short imperative captions, such as "Open Manage Profile".
+   - The header comment names the Jira ticket, a feature tag and a screen tag (for example
+     `screen:opportunity_home`).
+   - A flow that creates or changes shared data restores it.
+4. **Failures.** Fix the mechanical ones yourself. When a fix needs a judgment call, such as
+   which assertion to add or how to restore data, show the user the item and ask. Don't open
+   the PR with an item failing unless the user says to, and then name it in the PR.
+5. **Open it** with `gh pr create --draft --template maestro_flow.md`. Fill in the Jira
+   ticket, the commcare-android PR, the build the video came from and the local passing run.
+   Tick the checklist items you checked. Leave the BrowserStack item unticked, since QA
+   confirms it before merging. Then link the QA PR from the commcare-android PR.
+
 The rest of this file is the fallback for flows with no Maestro equivalent: a rehearsed adb
 flow file.
 
